@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EvaluateTeamDialog</class>
+ <widget class="QDialog" name="EvaluateTeamDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>600</width>
+    <height>480</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>540</width>
+    <height>420</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Evaluate Team Score</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #f4f9f4;
+}
+QLabel#lblEvaluateHeader {
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-family: "Segoe UI";
+    font-size: 12pt;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+}
+QComboBox {
+    background-color: #ffffff;
+    color: #1b5e20;
+    border: 1.5px solid #a5d6a7;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+    font-weight: bold;
+}
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #1b5e20;
+    selection-background-color: #c8e6c9;
+    selection-color: #0d3b12;
+}
+QListWidget {
+    background-color: #ffffff;
+    border: 1.5px solid #a5d6a7;
+    border-radius: 5px;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+    color: #1b5e20;
+    padding: 4px;
+}
+QListWidget::item {
+    padding: 4px 8px;
+}
+QPushButton#btnCalculateScore {
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+    font-weight: bold;
+}
+QPushButton#btnCalculateScore:hover {
+    background-color: #1b5e20;
+}
+QPushButton#btnCalculateScore:pressed {
+    background-color: #144d18;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayoutEval">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>20</number>
+   </property>
+   <property name="topMargin">
+    <number>16</number>
+   </property>
+   <property name="rightMargin">
+    <number>20</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="lblEvaluateHeader">
+     <property name="text">
+      <string>Evaluate the Performance of your Fantasy Team</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="hlSelectors">
+     <property name="spacing">
+      <number>20</number>
+     </property>
+     <item>
+      <widget class="QComboBox" name="comboTeam"/>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboMatch"/>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="Line" name="lineDivider">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QGridLayout" name="gridResults" columnstretch="1,1">
+     <property name="horizontalSpacing">
+      <number>18</number>
+     </property>
+     <property name="verticalSpacing">
+      <number>6</number>
+     </property>
+     <item row="0" column="0">
+      <widget class="QLabel" name="lblPlayersTitle">
+       <property name="font">
+        <font>
+         <family>Segoe UI</family>
+         <pointsize>10</pointsize>
+         <weight>75</weight>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: #1b5e20;</string>
+       </property>
+       <property name="text">
+        <string>Players</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <layout class="QHBoxLayout" name="hlPointsHeader">
+       <item>
+        <widget class="QLabel" name="lblPointsTitle">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #1b5e20;</string>
+         </property>
+         <property name="text">
+          <string>Points</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTotalScore">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>11</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: #00897b;</string>
+         </property>
+         <property name="text">
+          <string>0</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spacerPointsTitle">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+     <item row="1" column="0">
+      <widget class="QListWidget" name="listPlayers"/>
+     </item>
+     <item row="1" column="1">
+      <widget class="QListWidget" name="listPoints"/>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="hlButtonRow">
+     <item>
+      <spacer name="spacerBtnLeft">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnCalculateScore">
+       <property name="text">
+        <string>Calculate Score</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacerBtnRight">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
