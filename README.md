@@ -1,4 +1,4 @@
-# Fantasy Cricket Desktop Application (Python + PyQt5 + SQLite)
+# Fantasy_cricket_Game
 
 A complete desktop Fantasy Cricket game built for the Internshala **Programming with Python** Final Project using **PyQt5**, **Qt Designer (`.ui`)**, and **SQLite (`sqlite3`)**.
 
